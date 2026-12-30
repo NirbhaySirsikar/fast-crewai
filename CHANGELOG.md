@@ -11,6 +11,9 @@ See the [supported-versions policy](SUPPORT.md) for the meaning of releases befo
 
 ### Added
 
+- Add runnable `examples/` scripts for the Rust components, with a test that runs
+  each one with and without the Rust extension
+  ([#119](https://github.com/neul-labs/fast-crewai/issues/119)).
 - Add `fast-crewai --version` and `fast-crewai status --json`
   ([#75](https://github.com/neul-labs/fast-crewai/issues/75)).
 - Add `AgentMessage.to_dict()` and `AgentMessage.from_dict()`, and compare
