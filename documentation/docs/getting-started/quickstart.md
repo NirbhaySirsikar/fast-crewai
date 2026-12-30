@@ -28,21 +28,21 @@ task = Task(
 crew = Crew(
     agents=[agent],
     tasks=[task],
-    memory=True  # Memory operations are now accelerated!
+    memory=True
 )
 
 result = crew.kickoff()
 ```
 
-That's it! Your CrewAI code now benefits from Rust-powered acceleration.
+Your CrewAI code runs as before. On current CrewAI versions the shim does not accelerate any CrewAI code path yet (see the README status note), so use the Rust components directly, as shown below.
 
 ## What Gets Accelerated
 
-When you import `fast_crewai.shim`, these CrewAI components are automatically replaced with faster Rust implementations:
+These Rust components work when you use them directly:
 
 | Component | Acceleration |
 |-----------|--------------|
-| Memory storage | TF-IDF semantic search |
+| Memory storage | term-frequency cosine search |
 | Database operations | FTS5 full-text search, connection pooling |
 | Tool execution | Result caching, fast JSON validation |
 | Task execution | Dependency tracking, parallel scheduling |
@@ -74,7 +74,7 @@ from fast_crewai import (
     AgentMessage
 )
 
-# High-performance memory with TF-IDF search
+# High-performance memory with term-frequency search
 storage = AcceleratedMemoryStorage(use_rust=True)
 storage.save("Important information about machine learning")
 results = storage.search("machine learning", limit=5)
